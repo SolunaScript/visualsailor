@@ -1,0 +1,98 @@
+-- Create ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "StarHub"
+screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+
+-- Main Frame
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 350, 0, 230)
+frame.Position = UDim2.new(0.5, -175, 0.5, -115)
+frame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+frame.BorderSizePixel = 0
+frame.Parent = screenGui
+
+-- Star Logo
+local starLogo = Instance.new("TextLabel")
+starLogo.Size = UDim2.new(0, 50, 0, 50)
+starLogo.Position = UDim2.new(0.5, -25, 0, 10)
+starLogo.Text = "⭐"
+starLogo.TextScaled = true
+starLogo.BackgroundTransparency = 1
+starLogo.Parent = frame
+
+-- Title
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 40)
+title.Position = UDim2.new(0, 0, 0, 60)
+title.Text = "Star Hub"
+title.TextScaled = true
+title.BackgroundTransparency = 1
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.Font = Enum.Font.GothamBold
+title.Parent = frame
+
+-- NEW MESSAGE
+local message = Instance.new("TextLabel")
+message.Size = UDim2.new(1, 0, 0, 25)
+message.Position = UDim2.new(0, 0, 0, 95)
+message.Text = "Please wait for the script to load"
+message.TextScaled = true
+message.BackgroundTransparency = 1
+message.TextColor3 = Color3.fromRGB(180, 180, 180)
+message.Font = Enum.Font.Gotham
+message.Parent = frame
+
+-- Loading Text
+local loadingText = Instance.new("TextLabel")
+loadingText.Size = UDim2.new(1, 0, 0, 30)
+loadingText.Position = UDim2.new(0, 0, 0, 120)
+loadingText.Text = "Loading... 0%"
+loadingText.TextScaled = true
+loadingText.BackgroundTransparency = 1
+loadingText.TextColor3 = Color3.fromRGB(200, 200, 200)
+loadingText.Font = Enum.Font.Gotham
+loadingText.Parent = frame
+
+-- Loading Bar Background
+local barBG = Instance.new("Frame")
+barBG.Size = UDim2.new(0.8, 0, 0, 20)
+barBG.Position = UDim2.new(0.1, 0, 0, 160)
+barBG.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+barBG.BorderSizePixel = 0
+barBG.Parent = frame
+
+-- Loading Bar Fill
+local barFill = Instance.new("Frame")
+barFill.Size = UDim2.new(0, 0, 1, 0)
+barFill.BackgroundColor3 = Color3.fromRGB(255, 215, 0)
+barFill.BorderSizePixel = 0
+barFill.Parent = barBG
+
+-- Smooth loading over 2 minutes
+local totalTime = 120
+local steps = 100
+local waitTime = totalTime / steps
+
+for i = 1, steps do
+	barFill.Size = UDim2.new(i / 100, 0, 1, 0)
+	loadingText.Text = "Loading... " .. i .. "%"
+	task.wait(waitTime)
+end
+
+loadingText.Text = "Loaded!"
+
+-- Fade out
+task.wait(1)
+
+for i = 1, 10 do
+	frame.BackgroundTransparency += 0.1
+	title.TextTransparency += 0.1
+	message.TextTransparency += 0.1
+	loadingText.TextTransparency += 0.1
+	starLogo.TextTransparency += 0.1
+	barBG.BackgroundTransparency += 0.1
+	barFill.BackgroundTransparency += 0.1
+	task.wait(0.05)
+end
+
+screenGui:Destroy()
